@@ -1,0 +1,43 @@
+name: glancecard
+
+on:
+  schedule:
+    - cron: "30 5 * * *" # every day
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/glancecard.yml
+
+permissions: {}
+
+jobs:
+  render:
+    # Pull requests only render the cards, read-only; nothing is committed.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: gfazioli/glancecard@35cc1e9b57646a0565205ead4537fb6e18641729 # v0.9.1
+        with:
+          profile: frostmute
+          time-zone: America/Chicago
+          commit: "false"
+
+  publish:
+    # Scheduled and manual runs commit the refreshed SVGs; the only job with write access.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gfazioli/glancecard@35cc1e9b57646a0565205ead4537fb6e18641729 # v0.9.1
+        with:
+          profile: frostmute
+          time-zone: America/Chicago
