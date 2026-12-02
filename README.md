@@ -1,5 +1,11 @@
 ## Hi there 👋
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="glancecard/profile-dark.svg">
+  <img src="glancecard/profile-light.svg" width="880" alt="frostmute's GitHub activity">
+</picture><br>
+<sub>Made with <a href="https://github.com/gfazioli/glancecard">glancecard</a> · refreshed daily</sub>
+
 <!--
 **frostmute/frostmute** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
