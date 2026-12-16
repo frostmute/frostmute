@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: gfazioli/glancecard@35cc1e9b57646a0565205ead4537fb6e18641729 # v0.9.1
+      - uses: gfazioli/glancecard@fea079765de0e21bd998ac9c7a8146cb72a29580 # v1.0.0
         with:
           profile: frostmute
           time-zone: America/Chicago
@@ -37,7 +37,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: gfazioli/glancecard@35cc1e9b57646a0565205ead4537fb6e18641729 # v0.9.1
+      - uses: gfazioli/glancecard@fea079765de0e21bd998ac9c7a8146cb72a29580 # v1.0.0
         with:
           profile: frostmute
           time-zone: America/Chicago
